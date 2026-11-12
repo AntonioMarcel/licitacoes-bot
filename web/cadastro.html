@@ -4,30 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Criar conta · Assistente de Licitações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="/static/js/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/"><span class="brand-mark">⚖️</span><span>Assistente de Licitações<small>Lei nº 14.133/2021 · Minas Gerais</small></span></a>
-      <nav class="nav" id="nav"></nav>
-    </div>
+  <header class="topo">
+    <a class="marca" href="/"><b>Assistente de Licitações</b><span>Lei nº 14.133/2021 · <span class="uf-longo">Minas Gerais</span><span class="uf-curto">MG</span></span></a>
+    <nav class="nav" id="nav" aria-label="Principal"></nav>
   </header>
-  <main>
-    <form class="card-form" id="form">
+
+  <div class="folha">
+    <aside class="margem"></aside>
+    <main class="texto acesso">
       <h1>Criar conta</h1>
-      <p class="sub">Cadastre-se para usar o assistente.</p>
-      <div class="msg" id="msg"></div>
-      <div class="field"><label for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
-      <div class="field"><label for="orgao">Órgão / entidade</label><input id="orgao" placeholder="Ex.: SEPLAG-MG"></div>
-      <div class="field"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="senha">Senha (mínimo 6 caracteres)</label><input id="senha" type="password" minlength="6" required autocomplete="new-password"></div>
-      <button class="btn" id="btn">Criar conta</button>
-      <p class="alt">Já tem conta? <a href="/login">Entrar</a></p>
-    </form>
-  </main>
+      <p class="lede">Cadastre-se para usar o assistente. Leva menos de um minuto.</p>
+      <form id="form">
+        <div class="aviso-form" id="msg" role="alert"></div>
+        <div class="campo"><label class="rotulo" for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
+        <div class="campo"><label class="rotulo" for="orgao">Órgão ou entidade</label><input id="orgao" placeholder="Ex.: Secretaria de Estado de Saúde"><small>Opcional.</small></div>
+        <div class="campo"><label class="rotulo" for="email">E-mail</label><input id="email" type="email" required autocomplete="email"></div>
+        <div class="campo"><label class="rotulo" for="senha">Senha</label><input id="senha" type="password" minlength="6" required autocomplete="new-password" aria-describedby="senha-dica"><small id="senha-dica">Mínimo de 6 caracteres.</small></div>
+        <button class="btn" id="btn">Criar conta</button>
+        <p class="alt">Já tem conta? <a href="/login">Entrar</a></p>
+      </form>
+    </main>
+    <aside class="margem-dir" aria-label="Notas">
+      <div class="margem-fixa">
+        <p class="nota"><strong>Privacidade</strong>Nome e órgão ficam no seu perfil. Cada pessoa vê apenas as próprias conversas.</p>
+        <p class="nota"><strong>Projeto independente</strong>Este assistente não é um canal oficial do Governo de Minas Gerais.</p>
+      </div>
+    </aside>
+    <div class="abas" aria-hidden="true"></div>
+  </div>
+
   <script>
     renderNav("cadastro");
     const msg = document.getElementById("msg");
@@ -48,7 +61,7 @@
       btn.disabled = false; btn.textContent = "Criar conta";
       if (error) return showMsg(msg, error.message, "erro");
       if (data.session) return (location.href = "/chat");
-      showMsg(msg, "Conta criada! Confirme pelo link enviado ao seu e-mail e depois faça login.", "ok");
+      showMsg(msg, "Conta criada. Confirme pelo link enviado ao seu e-mail e depois faça login.", "ok");
     });
   </script>
 </body>

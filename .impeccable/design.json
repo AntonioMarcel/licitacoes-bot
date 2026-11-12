@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T19:25:45+00:00",
+  "title": "Design System: Assistente de Licitações",
+  "extensions": {
+    "colorMeta": {
+      "verm": {
+        "role": "primary",
+        "displayName": "Vermelhão de Impressão",
+        "canonical": "#C8321E",
+        "tonalRamp": [
+          "#230000",
+          "#500000",
+          "#811405",
+          "#B62B18",
+          "#DC5945",
+          "#F78B78",
+          "#FFB8A7",
+          "#FFDCCE"
+        ]
+      },
+      "verm-escuro": {
+        "role": "primary",
+        "displayName": "Vermelhão Escuro",
+        "canonical": "#A3260F",
+        "tonalRamp": [
+          "#210000",
+          "#4B0A02",
+          "#7A2111",
+          "#AD3925",
+          "#D2634D",
+          "#EE917E",
+          "#FFBCAC",
+          "#FFDED2"
+        ]
+      },
+      "verm-claro": {
+        "role": "primary",
+        "displayName": "Vermelhão Lavado",
+        "canonical": "#F8E4DF",
+        "tonalRamp": [
+          "#0F0A09",
+          "#2D2422",
+          "#4E423F",
+          "#72625E",
+          "#958581",
+          "#B8AAA7",
+          "#D9CECB",
+          "#F5ECEA"
+        ]
+      },
+      "t1": {
+        "role": "secondary",
+        "displayName": "Borda do Título I (ocre)",
+        "canonical": "#B8892B",
+        "tonalRamp": [
+          "#160800",
+          "#382100",
+          "#5E3E00",
+          "#875D00",
+          "#AA8234",
+          "#CAA86E",
+          "#E8CDA0",
+          "#FFECC9"
+        ]
+      },
+      "t2": {
+        "role": "secondary",
+        "displayName": "Borda do Título II (azul-ardósia)",
+        "canonical": "#2F5D8A",
+        "tonalRamp": [
+          "#010C1A",
+          "#10283F",
+          "#264768",
+          "#3E6994",
+          "#648DB7",
+          "#90B2D5",
+          "#B9D4F1",
+          "#DCF1FF"
+        ]
+      },
+      "t3": {
+        "role": "secondary",
+        "displayName": "Borda do Título III (verde-oliva)",
+        "canonical": "#3D7A55",
+        "tonalRamp": [
+          "#000F05",
+          "#0E2E1B",
+          "#245035",
+          "#3B7451",
+          "#629775",
+          "#8FBA9D",
+          "#B9DBC4",
+          "#DCF6E4"
+        ]
+      },
+      "t4": {
+        "role": "secondary",
+        "displayName": "Borda do Título IV (vinho)",
+        "canonical": "#8C3B5E",
+        "tonalRamp": [
+          "#1A020C",
+          "#3F1628",
+          "#692E47",
+          "#964869",
+          "#BA6E8C",
+          "#D998B0",
+          "#F5C0D3",
+          "#FFE2F0"
+        ]
+      },
+      "t5": {
+        "role": "secondary",
+        "displayName": "Borda do Título V (cinza-pedra)",
+        "canonical": "#6B6B66",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#272724",
+          "#454542",
+          "#666662",
+          "#898985",
+          "#AEAEAA",
+          "#D1D1CE",
+          "#EFEFEC"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel-Bíblia",
+        "canonical": "#FBFBF8",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262625",
+          "#454543",
+          "#666664",
+          "#898987",
+          "#AEAEAC",
+          "#D1D1CF",
+          "#EEEEED"
+        ]
+      },
+      "papel-2": {
+        "role": "neutral",
+        "displayName": "Papel Tonal",
+        "canonical": "#F2F1EB",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#272624",
+          "#464541",
+          "#676661",
+          "#8A8984",
+          "#AFAEAA",
+          "#D1D1CE",
+          "#EFEEEC"
+        ]
+      },
+      "folha-branca": {
+        "role": "neutral",
+        "displayName": "Folha Branca",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1A1A1A",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Secundária",
+        "canonical": "#3B3B37",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#272724",
+          "#454542",
+          "#666662",
+          "#898985",
+          "#AEAEAB",
+          "#D1D1CE",
+          "#EEEEEC"
+        ]
+      },
+      "cinza": {
+        "role": "neutral",
+        "displayName": "Cinza de Margem",
+        "canonical": "#66665F",
+        "tonalRamp": [
+          "#0B0B09",
+          "#272723",
+          "#454540",
+          "#676760",
+          "#8A8A83",
+          "#AEAEA9",
+          "#D1D1CD",
+          "#EFEFEB"
+        ]
+      },
+      "fio": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "#DDDCD4",
+        "tonalRamp": [
+          "#0B0B09",
+          "#272723",
+          "#464540",
+          "#676660",
+          "#8A8983",
+          "#AFAEA9",
+          "#D2D1CD",
+          "#EFEFEB"
+        ]
+      },
+      "fio-campo": {
+        "role": "neutral",
+        "displayName": "Fio de Campo",
+        "canonical": "#BDBCB3",
+        "tonalRamp": [
+          "#0C0B09",
+          "#272722",
+          "#46453F",
+          "#67665F",
+          "#8A8982",
+          "#AFAEA8",
+          "#D2D1CC",
+          "#EFEFEB"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Verde de Confirmação",
+        "canonical": "#2F6B45",
+        "tonalRamp": [
+          "#000F05",
+          "#0E2E1A",
+          "#254F34",
+          "#3D7450",
+          "#639773",
+          "#90BA9C",
+          "#BADBC3",
+          "#DDF6E3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de abertura da home."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de acesso, início do chat e número do artigo no leitor."
+      },
+      "title": {
+        "displayName": "Pergunta",
+        "purpose": "A pergunta do usuário como título da página."
+      },
+      "title-entrada": {
+        "displayName": "Título de entrada",
+        "purpose": "Nome do tema no índice; marca no topo."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Respostas e textos corridos, até 64ch."
+      },
+      "body-lei": {
+        "displayName": "Corpo da lei",
+        "purpose": "Texto dos artigos no leitor."
+      },
+      "nota": {
+        "displayName": "Nota de margem",
+        "purpose": "Notas e resumos de artigos citados."
+      },
+      "label": {
+        "displayName": "Rótulo condensado",
+        "purpose": "Navegação, abas, cabeços, rótulos de campo, botões."
+      },
+      "label-citacao": {
+        "displayName": "Rótulo de citação",
+        "purpose": "Números de artigos na margem, no fundamento e nos sumários."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "leitor-slide",
+        "value": "transform .32s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Entrada e saída do painel leitor."
+      },
+      {
+        "name": "estado-rapido",
+        "value": ".15s ease-out",
+        "purpose": "Hover de botões e entradas do índice."
+      },
+      {
+        "name": "estado-aba",
+        "value": ".2s ease-out",
+        "purpose": "Hover das abas e rotação do chevron dos sumários."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s",
+        "purpose": "Todas as transições zeradas com prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sem-notas",
+        "value": "1180px"
+      },
+      {
+        "name": "uma-coluna",
+        "value": "860px"
+      },
+      {
+        "name": "marca-curta",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal: perguntar, entrar, abrir o assistente.",
+      "html": "<button class=\"ds-btn\">Perguntar<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;} .ds-btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;background:var(--tinta);color:var(--papel);border:1px solid var(--tinta);padding:13px 20px;border-radius:0;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out;} .ds-btn:hover{background:var(--verm);border-color:var(--verm);color:#fff;} .ds-btn:focus-visible{outline:2px solid var(--verm);outline-offset:2px;}"
+    },
+    {
+      "name": "Botão de linha",
+      "kind": "button",
+      "refersTo": "button-linha",
+      "description": "Ação secundária ao lado do primário.",
+      "html": "<button class=\"ds-btn-linha\">Voltar aos temas</button>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-btn-linha{font:600 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--tinta);border:1px solid var(--tinta);padding:13px 20px;border-radius:0;cursor:pointer;transition:background-color .15s ease-out;} .ds-btn-linha:hover{background:var(--tinta);color:var(--papel);} .ds-btn-linha:focus-visible{outline:2px solid var(--verm);outline-offset:2px;}"
+    },
+    {
+      "name": "Botão de texto",
+      "kind": "button",
+      "refersTo": "button-texto",
+      "description": "Ações leves: copiar fundamento, nova conversa.",
+      "html": "<button class=\"ds-btn-texto\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\"/><path d=\"M5 15V5a1 1 0 0 1 1-1h9\"/></svg>Copiar fundamento</button>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;} .ds-btn-texto{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--verm);font:600 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;} .ds-btn-texto:hover{color:var(--verm-escuro);text-decoration:underline;text-underline-offset:4px;} .ds-btn-texto:focus-visible{outline:2px solid var(--verm);outline-offset:2px;}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de formulário com rótulo condensado.",
+      "html": "<div class=\"ds-campo\"><label class=\"ds-rotulo\" for=\"ds-email\">E-mail</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\"></div>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-rotulo{display:block;margin-bottom:6px;font:600 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);} .ds-input{width:100%;box-sizing:border-box;font:400 17px/1.4 var(--serif);color:var(--tinta);background:#fff;border:1px solid #BDBCB3;border-radius:0;padding:11px 12px;} .ds-input:hover{border-color:var(--tinta-2);} .ds-input:focus{outline:2px solid var(--verm);outline-offset:-1px;border-color:var(--verm);}"
+    },
+    {
+      "name": "Navegação do topo",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Marca e itens condensados com sublinhado vermelhão no ativo.",
+      "html": "<header class=\"ds-topo\"><a class=\"ds-marca\" href=\"#\"><b>Assistente de Licitações</b><span>Lei nº 14.133/2021 · Minas Gerais</span></a><nav class=\"ds-nav\"><a href=\"#\">Temas</a><a href=\"#\" class=\"ativo\">Assistente</a><a href=\"#\">Sair</a></nav></header>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-topo{display:flex;align-items:center;gap:24px;height:56px;padding:0 24px;background:var(--papel);border-bottom:1px solid var(--tinta);} .ds-marca{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--tinta);} .ds-marca b{font:600 19px/1 var(--serif);} .ds-marca span{font:600 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--verm);} .ds-nav{margin-left:auto;display:flex;gap:24px;} .ds-nav a{font:600 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;} .ds-nav a:hover{color:var(--verm);} .ds-nav a.ativo{color:var(--tinta);border-bottom-color:var(--verm);} .ds-nav a:focus-visible{outline:2px solid var(--verm);outline-offset:2px;}"
+    },
+    {
+      "name": "Abas de dedo",
+      "kind": "custom",
+      "refersTo": "aba",
+      "description": "Uma aba por Título da lei, borda na cor do Título, ativa em vermelhão.",
+      "html": "<nav class=\"ds-abas\"><a class=\"ds-aba\" style=\"--cor:var(--t1)\" href=\"#\">Tít. I</a><a class=\"ds-aba ativa\" style=\"--cor:var(--t2)\" href=\"#\">Tít. II</a><a class=\"ds-aba\" style=\"--cor:var(--t3)\" href=\"#\">Tít. III</a><a class=\"ds-aba\" style=\"--cor:var(--t4)\" href=\"#\">Tít. IV</a><a class=\"ds-aba\" style=\"--cor:var(--t5)\" href=\"#\">Tít. V</a></nav>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-abas{display:flex;flex-direction:column;gap:4px;width:44px;} .ds-aba{writing-mode:vertical-rl;display:grid;place-items:center;height:104px;background:var(--papel-2);color:var(--tinta-2);text-decoration:none;font:600 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;border-left:4px solid var(--cor,var(--t5));transition:background-color .2s ease-out,color .2s ease-out;} .ds-aba:hover{color:var(--tinta);background:#E9E8E0;} .ds-aba.ativa{background:var(--verm);color:#fff;} .ds-aba:focus-visible{outline:2px solid var(--verm);outline-offset:2px;}"
+    },
+    {
+      "name": "Resposta com citações e fundamento",
+      "kind": "custom",
+      "refersTo": "citacao",
+      "description": "Pergunta como título, resposta em corpo serifado, citações vermelhão e bloco de fundamento.",
+      "html": "<article class=\"ds-troca\"><h2 class=\"ds-pergunta\">Posso contratar sem licitação por inexigibilidade?</h2><p class=\"ds-resposta\">Sim. A licitação é <strong>inexigível quando inviável a competição</strong>, nos casos do <a class=\"ds-cit\" href=\"#\">art. 74</a>, com o processo instruído conforme o <a class=\"ds-cit\" href=\"#\">art. 72</a>.</p><div class=\"ds-fundamento\"><span class=\"ds-rot\">Fundamento</span><a class=\"ds-cit ds-cit-cond\" href=\"#\">Art. 72</a><a class=\"ds-cit ds-cit-cond\" href=\"#\">Art. 74</a></div></article>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-troca{font:400 17px/1.6 var(--serif);color:var(--tinta);background:var(--papel);max-width:64ch;} .ds-pergunta{font:600 28px/1.25 var(--serif);letter-spacing:-.01em;margin:0 0 24px;} .ds-resposta{margin:0;} .ds-cit{font-weight:600;color:var(--verm);white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(200,50,30,.35);text-underline-offset:3px;} .ds-cit:hover{text-decoration-color:currentColor;} .ds-cit:focus-visible{outline:2px solid var(--verm);outline-offset:2px;} .ds-fundamento{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:24px;padding-top:12px;border-top:1px solid var(--tinta);} .ds-rot{font:600 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta);} .ds-cit-cond{font:600 14px/1.4 var(--cond);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Entrada do índice",
+      "kind": "card",
+      "refersTo": "entrada",
+      "description": "Tema da home: lista aberta com filetes, sem cartão.",
+      "html": "<button class=\"ds-entrada\"><span class=\"ds-entrada-titulo\">Contratação direta</span><span class=\"ds-entrada-arts\">Arts. 72–75</span><span class=\"ds-entrada-desc\">Quando a lei permite contratar sem licitação, por dispensa ou inexigibilidade.</span></button>",
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-entrada{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--fio);padding:14px 0;cursor:pointer;color:var(--tinta);transition:background-color .15s ease-out;} .ds-entrada:hover{background:var(--papel-2);} .ds-entrada:hover .ds-entrada-titulo{color:var(--verm);} .ds-entrada:focus-visible{outline:2px solid var(--verm);outline-offset:2px;} .ds-entrada-titulo{font:600 19px/1.3 var(--serif);} .ds-entrada-arts{font:600 14px/1.9 var(--cond);letter-spacing:.06em;color:var(--verm);font-variant-numeric:tabular-nums;white-space:nowrap;} .ds-entrada-desc{grid-column:1/-1;font:400 15px/1.5 var(--serif);color:var(--cinza);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Vade Mecum que Responde",
+    "overview": "A interface é composta como uma página de código anotado, não como um feed de chat. A pergunta é o título da página, a resposta é o texto corrido, os artigos citados vivem na margem e as abas de dedo na borda direita dão acesso aos cinco Títulos da lei. Papel-bíblia branco, tinta preta e um único vermelhão de impressão fazem todo o trabalho; as cores dos Títulos aparecem só nas bordas das abas, como as bordas coloridas de um vade mecum impresso.\n\nA densidade é a de um livro de consulta: coluna central de texto (até 720px, linhas de 56 a 68ch), margens laterais para notas, filetes finos em vez de caixas. O tom é institucional sem ser oficial: rigor tipográfico no lugar de brasões e selos. Nada de cantos arredondados, nada de sombras, nada de cartões.",
+    "keyCharacteristics": [
+      "Página em três colunas (margem · texto · notas) mais a coluna de abas, que colapsa para uma coluna com abas horizontais no celular.",
+      "Serifa (Source Serif 4) para tudo que se lê; grotesca condensada (Archivo Narrow), em caixa-alta espaçada, para tudo que orienta ou se aciona.",
+      "Um só vermelhão (#C8321E, ver frontmatter `verm`) para citações, cabeços corridos, rubricas de notas e estado ativo.",
+      "Filetes de 1px em cinza quente para separar; filete de 2px em tinta para abrir uma lista ou o compositor.",
+      "Ângulos retos em todos os elementos; profundidade só pelo painel do leitor, marcado por um filete de tinta."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "O vermelhão é a única cor de impressão no corpo da página. Ele marca o que remete à lei (citações, cabeços, artigos) e o estado ativo; nunca é usado como fundo de área ou decoração.",
+        "section": "colors"
+      },
+      {
+        "name": "The Edge-Only Rule",
+        "body": "As cores dos Títulos vivem só na borda das abas de dedo. Elas não tingem texto, fundos, botões ou ícones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "O que se lê é serifado; o que orienta ou se aciona é condensado em caixa-alta. Um intertítulo dentro de uma resposta vira rótulo condensado, nunca um título serifado maior.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Citation Rule",
+        "body": "Números de artigos e faixas (\"Arts. 72–74\") usam algarismos tabulares e não quebram linha.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Not-Shadow Rule",
+        "body": "Profundidade se marca com filete e tom de papel, nunca com sombra. Se algo precisa se destacar, ganha um filete de tinta.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** compor cada tela sobre a folha de três colunas (margem · texto · notas) com as abas de dedo na borda, e colapsar para uma coluna com abas horizontais abaixo de 860px.",
+      "**Do** usar o vermelhão (`verm`) só para o que remete à lei e para o estado ativo: citações, cabeços, números de artigos, rubricas de notas, aba ativa, foco.",
+      "**Do** separar com filetes: 1px `fio` entre itens, 2px `tinta` para abrir uma lista ou o compositor.",
+      "**Do** manter a pergunta e os títulos em Source Serif 4 600 e todos os rótulos, abas, botões e navegação em Archivo Narrow 600 caixa-alta espaçada (0.06 a 0.12em).",
+      "**Do** limitar o texto corrido a 64ch (68ch no leitor) e manter o corpo em 17px/1.6.",
+      "**Do** transformar toda referência a artigo em citação clicável que abre o leitor.",
+      "**Do** desenhar ícones como SVG de traço único 1.6 em 18px, na cor do texto."
+    ],
+    "donts": [
+      "**Don't** arredondar cantos; tudo é 0px.",
+      "**Don't** usar `box-shadow`; profundidade é filete e tom de papel.",
+      "**Don't** agrupar conteúdo em cartões com caixa e fundo; use filetes e listas abertas.",
+      "**Don't** usar balões de chat; pergunta é título, resposta é texto corrido.",
+      "**Don't** usar fundo creme ou amarelado; o papel é `papel`, branco frio.",
+      "**Don't** aplicar as cores dos Títulos fora da borda das abas.",
+      "**Don't** usar brasão, selo ou qualquer identidade visual de governo (o projeto é independente e sem vínculo oficial).",
+      "**Don't** usar emoji ou ícones de glifo; os ícones de tema vindos do banco não são renderizados."
+    ]
+  }
+}

@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 data/server.log
 L14133_files/
+.claude/skills/impeccable/scripts/bin/

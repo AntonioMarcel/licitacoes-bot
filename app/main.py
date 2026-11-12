@@ -55,6 +55,19 @@ def detalhar_tema(slug: str):
     return tema
 
 
+@app.get("/api/artigos/{numero}")
+def obter_artigo(numero: int):
+    """Texto de um artigo da Lei 14.133 (usado ao clicar numa citação)."""
+    norma = sb.table("temas_home").select("norma_id").limit(1).execute().data
+    consulta = sb.table("artigos").select("numero,rotulo,texto,caminho,vetado").eq("numero", numero)
+    if norma:
+        consulta = consulta.eq("norma_id", norma[0]["norma_id"])
+    artigo = consulta.order("ordem").limit(1).execute().data
+    if not artigo:
+        raise HTTPException(404, "Artigo não encontrado")
+    return artigo[0]
+
+
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: str = Field(min_length=8, max_length=100)
