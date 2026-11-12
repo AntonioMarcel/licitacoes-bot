@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Assistente de Licitações</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">⚖️</span><span>Assistente de Licitações<small>Lei nº 14.133/2021 · Minas Gerais</small></span></a>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+  <main>
+    <form class="card-form" id="form">
+      <h1>Entrar</h1>
+      <p class="sub">Acesse para conversar com o assistente.</p>
+      <div class="msg" id="msg"></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="senha">Senha</label><input id="senha" type="password" required autocomplete="current-password"></div>
+      <button class="btn" id="btn">Entrar</button>
+      <p class="alt">Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+    </form>
+  </main>
+  <script>
+    renderNav("login");
+    const next = new URLSearchParams(location.search).get("next") || "/chat";
+    const destino = next.startsWith("/") && !next.startsWith("//") ? next : "/chat";
+    const msg = document.getElementById("msg");
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn");
+      btn.disabled = true; btn.textContent = "Entrando…";
+      const sb = await getSupabase();
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("senha").value,
+      });
+      if (error) {
+        showMsg(msg, error.message === "Invalid login credentials" ? "E-mail ou senha incorretos." : error.message, "erro");
+        btn.disabled = false; btn.textContent = "Entrar";
+        return;
+      }
+      location.href = destino;
+    });
+  </script>
+</body>
+</html>

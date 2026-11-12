@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.venv/
+*.pyc
+data/server.log
+L14133_files/

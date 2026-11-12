@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de Licitações</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">⚖️</span><span>Assistente de Licitações<small>Lei nº 14.133/2021 · Minas Gerais</small></span></a>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>A Nova Lei de Licitações, explicada para quem contrata</h1>
+        <p>Explore os principais temas da Lei nº 14.133/2021 ou pergunte ao assistente. As respostas são baseadas no texto da lei e citam o fundamento legal.</p>
+      </div>
+      <a class="btn" href="/chat">💬 Perguntar ao assistente</a>
+    </section>
+
+    <div class="secao-titulo">
+      <h2>Temas da lei</h2>
+      <input class="busca" id="busca" type="search" placeholder="Filtrar temas (ex.: dispensa, ETP)">
+    </div>
+    <div class="grid" id="temas"><p>Carregando temas…</p></div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-fechar" id="fechar" aria-label="Fechar">×</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <script>
+    renderNav("home");
+    const grid = document.getElementById("temas");
+    const modal = document.getElementById("modal");
+    const conteudo = document.getElementById("modal-conteudo");
+    let temas = [];
+
+    const faixa = (t) => t.artigo_inicio === t.artigo_fim ? `Art. ${t.artigo_inicio}` : `Arts. ${t.artigo_inicio} a ${t.artigo_fim}`;
+
+    function renderTemas(lista) {
+      grid.innerHTML = lista.length ? lista.map((t) => `
+        <button class="tema" data-slug="${t.slug}">
+          <span class="icone">${t.icone}</span>
+          <h3>${escapeHtml(t.titulo)}</h3>
+          <p>${escapeHtml(t.descricao_curta)}</p>
+          <span class="arts">${faixa(t)}</span>
+        </button>`).join("") : "<p>Nenhum tema encontrado.</p>";
+    }
+
+    async function abrirTema(slug) {
+      conteudo.innerHTML = "<p>Carregando…</p>";
+      modal.classList.add("aberto");
+      document.body.style.overflow = "hidden";
+      const t = await fetch(`/api/temas/${slug}`).then((r) => r.json());
+      const pergunta = encodeURIComponent(`Me explique o tema "${t.titulo}" na Lei 14.133/2021.`);
+      conteudo.innerHTML = `
+        <h2>${t.icone} ${escapeHtml(t.titulo)}</h2>
+        <p class="sub" style="color:var(--muted);margin:0">${faixa(t)} da Lei nº 14.133/2021</p>
+        <div class="md" style="margin-top:16px">${renderMarkdown(t.resumo || t.descricao_curta)}</div>
+        <div class="modal-acoes">
+          <a class="btn" href="/chat?q=${pergunta}">💬 Tirar dúvidas sobre este tema</a>
+        </div>
+        <h3>Texto da lei</h3>
+        ${t.artigos.map((a) => `
+          <details class="artigo">
+            <summary>${escapeHtml(a.rotulo)}${a.vetado ? " <small>(vetado)</small>" : ""}</summary>
+            <div class="texto">${escapeHtml(a.texto)}</div>
+          </details>`).join("")}`;
+    }
+
+    function fechar() {
+      modal.classList.remove("aberto");
+      document.body.style.overflow = "";
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".tema");
+      if (card) abrirTema(card.dataset.slug);
+    });
+    document.getElementById("fechar").addEventListener("click", fechar);
+    modal.addEventListener("click", (e) => { if (e.target === modal) fechar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+
+    document.getElementById("busca").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      renderTemas(temas.filter((t) => norm(t.titulo + " " + t.descricao_curta).includes(q)));
+    });
+
+    fetch("/api/temas").then((r) => r.json()).then((d) => { temas = d; renderTemas(d); })
+      .catch(() => { grid.innerHTML = "<p>Não foi possível carregar os temas.</p>"; });
+  </script>
+</body>
+</html>

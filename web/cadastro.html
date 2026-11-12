@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · Assistente de Licitações</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">⚖️</span><span>Assistente de Licitações<small>Lei nº 14.133/2021 · Minas Gerais</small></span></a>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+  <main>
+    <form class="card-form" id="form">
+      <h1>Criar conta</h1>
+      <p class="sub">Cadastre-se para usar o assistente.</p>
+      <div class="msg" id="msg"></div>
+      <div class="field"><label for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
+      <div class="field"><label for="orgao">Órgão / entidade</label><input id="orgao" placeholder="Ex.: SEPLAG-MG"></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="senha">Senha (mínimo 6 caracteres)</label><input id="senha" type="password" minlength="6" required autocomplete="new-password"></div>
+      <button class="btn" id="btn">Criar conta</button>
+      <p class="alt">Já tem conta? <a href="/login">Entrar</a></p>
+    </form>
+  </main>
+  <script>
+    renderNav("cadastro");
+    const msg = document.getElementById("msg");
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn");
+      btn.disabled = true; btn.textContent = "Criando…";
+      const sb = await getSupabase();
+      const { data, error } = await sb.auth.signUp({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("senha").value,
+        options: {
+          data: { nome: document.getElementById("nome").value.trim(), orgao: document.getElementById("orgao").value.trim() },
+          emailRedirectTo: `${location.origin}/chat`,
+        },
+      });
+      btn.disabled = false; btn.textContent = "Criar conta";
+      if (error) return showMsg(msg, error.message, "erro");
+      if (data.session) return (location.href = "/chat");
+      showMsg(msg, "Conta criada! Confirme pelo link enviado ao seu e-mail e depois faça login.", "ok");
+    });
+  </script>
+</body>
+</html>

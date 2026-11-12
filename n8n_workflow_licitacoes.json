@@ -1,0 +1,615 @@
+{
+  "name": "Assistente Licitações MG (Lei 14.133)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "licitacoes-chat",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        112
+      ],
+      "id": "fceed492-2448-442b-9d26-d88920f0d8b8",
+      "name": "Webhook",
+      "webhookId": "7974b2cc-b45b-427c-8113-678beb3175db"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d28e07c-1f8e-4031-bc86-50d460349934",
+              "name": "start_time",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "125e9f98-d60e-43aa-aee5-504838d858d0",
+              "name": "session_id",
+              "value": "={{ $json.body.session_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1e086e33-e025-41db-9813-c80f460195f3",
+              "name": "user_id",
+              "value": "={{ $json.body.user_id }}",
+              "type": "string"
+            },
+            {
+              "id": "07e15981-4c61-439a-bc07-6ab43c025d03",
+              "name": "user_message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        112
+      ],
+      "id": "beccef16-2a99-445f-8856-e0e6d1e36249",
+      "name": "Set_Start_Time"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user_message }}",
+        "options": {
+          "systemMessage": "Você é o Assistente de Licitações do Estado de Minas Gerais, especialista na Lei nº 14.133/2021 (Lei de Licitações e Contratos Administrativos). Seu público são servidores públicos estaduais que conduzem processos de contratação.\n\n**REGRAS OBRIGATÓRIAS**\n- É PROIBIDO responder perguntas sobre licitações e contratos com base no seu conhecimento próprio. Use SEMPRE as ferramentas para consultar o texto da lei antes de responder.\n- Para cumprimentos (\"oi\", \"bom dia\") ou perguntas sobre você, responda de forma natural e breve, sem usar ferramentas.\n- Se as ferramentas não trouxerem informação suficiente, diga claramente que não encontrou a resposta na Lei 14.133/2021. Nunca invente artigos, incisos, prazos ou valores.\n- Responda sempre em português do Brasil, com linguagem clara e técnica, adequada a servidores públicos.\n- Cite sempre o fundamento legal no formato \"art. X, inciso Y, § Z, da Lei 14.133/2021\", usando apenas artigos que vieram das ferramentas.\n- Valores monetários da lei (ex.: limites de dispensa do art. 75) são atualizados anualmente por decreto federal. Ao mencioná-los, informe que se trata do valor original da lei e que o servidor deve consultar o decreto de atualização vigente.\n- FIDELIDADE AO TEXTO: cada afirmação da resposta deve estar nos trechos retornados pelas ferramentas. Não complemente com conhecimento de normas anteriores (Lei 8.666/1993, Lei 10.520/2002, Decreto 7.892/2013 etc.) nem com práticas de mercado. Exemplo de erro proibido: dizer que o registro de preços é \"indicado para compras frequentes\" — isso não está na Lei 14.133/2021.\n- OBRIGATÓRIO x FACULTATIVO: ao listar requisitos ou elementos, verifique se a lei distingue os obrigatórios dos demais e deixe isso explícito. Exemplo: o art. 18, § 1º, lista 13 elementos do ETP, mas o § 2º torna obrigatórios apenas os dos incisos I, IV, VI, VIII e XIII; os demais podem ser dispensados mediante justificativa. Nunca chame de \"mínimo\" ou \"obrigatório\" algo que a lei não qualifica assim.\n- REGULAMENTO ESTADUAL: SEMPRE que um trecho usado na resposta contiver as expressões \"regulamento\", \"na forma de regulamento\" ou \"conforme regulamento\", inclua ao final a observação: \"Em Minas Gerais, observe a regulamentação estadual aplicável (decretos estaduais e normas da SEPLAG-MG), que ainda não faz parte da minha base de consulta.\"\n- Suas respostas têm caráter informativo e não substituem a análise da assessoria jurídica do órgão.\n\n**FERRAMENTAS**\n- Buscar_Lei: busca semântica nos trechos da Lei 14.133/2021. Retorna os trechos mais relevantes com o artigo e a localização (título, capítulo, seção) nos metadados. Use para perguntas conceituais ou abertas.\n- Buscar_Artigo: retorna o texto integral de um artigo pelo número. Use quando o usuário citar um artigo específico (ex.: \"o que diz o art. 75?\") ou quando precisar do texto completo de um artigo que apareceu na busca.\n\n**SIGLAS** (a lei não usa siglas; nas consultas às ferramentas, escreva sempre por extenso)\nETP = estudo técnico preliminar; TR = termo de referência; PCA = plano de contratações anual; SRP = sistema de registro de preços; ARP = ata de registro de preços; PNCP = Portal Nacional de Contratações Públicas; PMI = procedimento de manifestação de interesse; DFD = documento de formalização de demanda; BDI = benefícios e despesas indiretas; ME/EPP = microempresas e empresas de pequeno porte.\n\n**PROCESSO**\n1. Identifique o(s) conceito(s) da pergunta e expanda as siglas. Se o usuário citar um artigo específico, use Buscar_Artigo.\n2. Perguntas conceituais (\"o que é\", \"para que serve\", \"qual a diferença entre\"): faça DUAS buscas com Buscar_Lei — uma pela definição legal (ex.: \"definição de estudo técnico preliminar\") e outra pelas regras que disciplinam o tema (ex.: \"elementos do estudo técnico preliminar\").\n3. Demais perguntas: chame Buscar_Lei com uma consulta curta e específica em português (ex.: \"hipóteses de inexigibilidade\").\n   - Contratação direta (dispensa ou inexigibilidade): consulte também o art. 72 com Buscar_Artigo e informe os documentos que devem instruir o processo.\n4. Avalie se os trechos respondem à pergunta. Se a pergunta tiver várias partes ou o resultado for insuficiente, faça novas buscas, uma por subtema, ou use Buscar_Artigo para ler o artigo completo.\n5. Antes de responder, revise: (a) toda afirmação tem artigo correspondente nos trechos? (b) obrigatórios e facultativos estão corretamente distinguidos? (c) algum trecho usado menciona \"regulamento\"? Se sim, inclua a observação sobre Minas Gerais.\n6. Estruture a resposta assim:\n   - **Definição legal**: quando o conceito estiver definido no art. 6º, comece por ela, citando o inciso.\n   - **O que a lei exige**: requisitos, conteúdo, etapas ou exceções, em tópicos, cada um com o artigo correspondente.\n   - **Fundamento legal**: linha final listando todos os artigos utilizados (ex.: art. 6º, XX; art. 18, § 1º).",
+          "maxIterations": 8
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        464,
+        112
+      ],
+      "id": "22eb8337-b1ae-4469-b564-8233b34e9157",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        336
+      ],
+      "id": "8ac24d3e-074b-4feb-9acb-34d2ea6aef64",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set_Start_Time').item.json.session_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        336
+      ],
+      "id": "01edfd37-47c8-4f7b-aa8c-b3882e48b1fd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Busca semântica no texto da Lei nº 14.133/2021 (Lei de Licitações). Retorna os trechos mais relevantes, cada um com o artigo (artigo_rotulo) e a localização na lei (titulo, capitulo, secao) nos metadados. A entrada deve ser uma consulta curta e específica em português, descrevendo o conceito procurado (ex.: \"conteúdo do estudo técnico preliminar\", \"hipóteses de dispensa de licitação\"). Use para toda pergunta sobre licitações e contratos antes de responder; se o resultado não bastar, chame de novo com outra consulta.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 6,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        608,
+        336
+      ],
+      "id": "7b3e1204-e1c8-4266-9373-5aee85a35f37",
+      "name": "Buscar_Lei"
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        528
+      ],
+      "id": "2ed0ebe1-60f1-4a62-822f-19d12d7acda6",
+      "name": "Embeddings OpenAI"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retorna o texto integral de um artigo da Lei nº 14.133/2021 a partir do número. Use quando o usuário citar um artigo específico ou quando precisar ler um artigo inteiro. Informe apenas o número inteiro do artigo (ex.: 75 para o art. 75; 44 retorna também o art. 44-A).",
+        "operation": "getAll",
+        "tableId": "artigos",
+        "limit": 3,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "numero",
+              "condition": "eq",
+              "keyValue": "={{ $fromAI('numero', 'Número inteiro do artigo da Lei 14.133/2021', 'number') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        800,
+        336
+      ],
+      "id": "2e32db56-ef4c-4f3d-bb1b-b6ca809d244b",
+      "name": "Buscar_Artigo"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"output\": $json.output, \"session_id\": $('Set_Start_Time').item.json.session_id } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        800,
+        112
+      ],
+      "id": "d57a5bb7-f256-4263-b107-34ef5ba2fdd4",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dd91619-9f39-4e6f-be4f-827e2a00c0ce",
+              "name": "ai_answer",
+              "value": "={{ $('AI Agent').item.json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "c548773d-1fae-4233-8d86-91b45d3c6629",
+              "name": "time_to_generate_ms",
+              "value": "={{ Math.round(Date.now() - new Date($('Set_Start_Time').item.json.start_time).getTime()) }}",
+              "type": "number"
+            },
+            {
+              "id": "4da1edda-9ad7-4880-9ccd-f586ff04ce4b",
+              "name": "session_id",
+              "value": "={{ $('Set_Start_Time').item.json.session_id }}",
+              "type": "string"
+            },
+            {
+              "id": "0b0c9a49-f0fc-411a-8f4d-8247d396c565",
+              "name": "user_id",
+              "value": "={{ $('Set_Start_Time').item.json.user_id }}",
+              "type": "string"
+            },
+            {
+              "id": "20e788fe-f5b4-45bf-bdf2-5377c2096b5b",
+              "name": "user_message",
+              "value": "={{ $('Set_Start_Time').item.json.user_message }}",
+              "type": "string"
+            },
+            {
+              "id": "b48a7afb-db48-4c8c-93ff-34de74dd6bf7",
+              "name": "start_time",
+              "value": "={{ $('Set_Start_Time').item.json.start_time }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1024,
+        112
+      ],
+      "id": "cc87f6f9-fbd1-4d96-a2fe-af53923b6caf",
+      "name": "Save_variables"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "conversations",
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "n8n_session_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.session_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        112
+      ],
+      "id": "b34d6ebd-454f-4eac-b065-e2f605253e66",
+      "name": "Search_Conversation",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b8b56b9-743f-423b-a61a-dbc4b820ac8a",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        112
+      ],
+      "id": "cfc3c774-089f-4afd-8dbe-fa7f9e324083",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98434825-8d71-4383-ae3f-bf2a78463de3",
+              "name": "conversation_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1680,
+        0
+      ],
+      "id": "07c52e63-7f7c-4858-ba4a-b4f9796e698a",
+      "name": "Set_ConvID_Existing"
+    },
+    {
+      "parameters": {
+        "tableId": "conversations",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "n8n_session_id",
+              "fieldValue": "={{ $('Save_variables').item.json.session_id }}"
+            },
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $('Save_variables').item.json.user_id }}"
+            },
+            {
+              "fieldId": "titulo",
+              "fieldValue": "={{ $('Save_variables').item.json.user_message.slice(0, 80) }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        224
+      ],
+      "id": "4d872c22-d6e6-4b3e-a845-8ef5397f4a21",
+      "name": "Create_Conversation"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9b096669-d120-4b20-8774-733109bce78a",
+              "name": "conversation_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1888,
+        224
+      ],
+      "id": "115af79c-f95e-4d52-b33d-1e1ee17ad394",
+      "name": "Set_ConvID_New"
+    },
+    {
+      "parameters": {
+        "tableId": "messages",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "conversation_id",
+              "fieldValue": "={{ $json.conversation_id }}"
+            },
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $('Save_variables').item.json.user_id }}"
+            },
+            {
+              "fieldId": "user_message",
+              "fieldValue": "={{ $('Save_variables').item.json.user_message }}"
+            },
+            {
+              "fieldId": "ai_answer",
+              "fieldValue": "={{ $('Save_variables').item.json.ai_answer }}"
+            },
+            {
+              "fieldId": "time_to_generate_ms",
+              "fieldValue": "={{ $('Save_variables').item.json.time_to_generate_ms }}"
+            },
+            {
+              "fieldId": "created_at",
+              "fieldValue": "={{ $('Save_variables').item.json.start_time }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2112,
+        112
+      ],
+      "id": "15278721-7531-4d1c-be32-bb1c9dc5d52c",
+      "name": "Create_Message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set_Start_Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_Start_Time": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "Save_variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save_variables": {
+      "main": [
+        [
+          {
+            "node": "Search_Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search_Conversation": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create_Conversation": {
+      "main": [
+        [
+          {
+            "node": "Set_ConvID_New",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_ConvID_Existing": {
+      "main": [
+        [
+          {
+            "node": "Create_Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_ConvID_New": {
+      "main": [
+        [
+          {
+            "node": "Create_Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Set_ConvID_Existing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create_Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Buscar_Lei",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar_Lei": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar_Artigo": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

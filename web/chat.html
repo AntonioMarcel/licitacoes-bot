@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente · Assistente de Licitações</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">⚖️</span><span>Assistente de Licitações<small>Lei nº 14.133/2021 · Minas Gerais</small></span></a>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+  <main>
+    <div class="chat-wrap">
+      <div class="chat-topo">
+        <h1>Assistente da Lei 14.133/2021</h1>
+        <button class="btn btn-ghost" id="nova">＋ Nova conversa</button>
+      </div>
+
+      <div class="mensagens" id="mensagens">
+        <div class="vazio" id="vazio">
+          <h2>Como posso ajudar?</h2>
+          <p>Pergunte sobre qualquer etapa da contratação. As respostas são baseadas no texto da Lei nº 14.133/2021 e trazem o fundamento legal.</p>
+          <div class="sugestoes">
+            <button>O que é um Estudo Técnico Preliminar (ETP)?</button>
+            <button>Quais elementos o termo de referência deve conter?</button>
+            <button>Quando a licitação é dispensável?</button>
+            <button>Quais são as modalidades de licitação?</button>
+            <button>Quais sanções podem ser aplicadas ao licitante?</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="form">
+        <textarea id="entrada" rows="1" placeholder="Digite sua dúvida sobre licitações e contratos…" required></textarea>
+        <button class="btn" id="enviar">Enviar</button>
+      </form>
+      <p class="aviso">Conteúdo informativo, baseado na Lei nº 14.133/2021. Não substitui a análise da assessoria jurídica do órgão.</p>
+    </div>
+  </main>
+
+  <script>
+    const lista = document.getElementById("mensagens");
+    const entrada = document.getElementById("entrada");
+    const btnEnviar = document.getElementById("enviar");
+    let sessionId = sessionStorage.getItem("chat_session") || novaSessao();
+    let ocupado = false;
+
+    function novaSessao() {
+      const id = crypto.randomUUID();
+      sessionStorage.setItem("chat_session", id);
+      return id;
+    }
+
+    function adicionar(tipo, html) {
+      document.getElementById("vazio")?.remove();
+      const div = document.createElement("div");
+      div.className = `bolha ${tipo}`;
+      div.innerHTML = html;
+      lista.appendChild(div);
+      lista.scrollTop = lista.scrollHeight;
+      return div;
+    }
+
+    async function enviar(texto) {
+      texto = texto.trim();
+      if (!texto || ocupado) return;
+      const session = await requireLogin();
+      if (!session) return;
+
+      ocupado = true; btnEnviar.disabled = true;
+      adicionar("user", escapeHtml(texto));
+      entrada.value = ""; entrada.style.height = "auto";
+      const pensando = adicionar("bot", '<span class="digitando"><span></span><span></span><span></span></span>');
+
+      try {
+        const r = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+          body: JSON.stringify({ message: texto, session_id: sessionId }),
+        });
+        const d = await r.json();
+        if (r.status === 401) return (location.href = "/login?next=/chat");
+        if (!r.ok) throw new Error(d.detail || "Erro ao consultar o assistente.");
+        pensando.innerHTML = `<div class="md">${renderMarkdown(d.output)}</div>`;
+      } catch (err) {
+        pensando.classList.add("erro");
+        pensando.textContent = err.message;
+      } finally {
+        ocupado = false; btnEnviar.disabled = false;
+        lista.scrollTop = lista.scrollHeight;
+        entrada.focus();
+      }
+    }
+
+    document.getElementById("form").addEventListener("submit", (e) => { e.preventDefault(); enviar(entrada.value); });
+    entrada.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(entrada.value); }
+    });
+    entrada.addEventListener("input", () => {
+      entrada.style.height = "auto";
+      entrada.style.height = Math.min(entrada.scrollHeight, 160) + "px";
+    });
+    document.querySelectorAll(".sugestoes button").forEach((b) => b.addEventListener("click", () => enviar(b.textContent)));
+    document.getElementById("nova").addEventListener("click", () => { sessionStorage.removeItem("chat_session"); location.href = "/chat"; });
+
+    (async () => {
+      await renderNav("chat");
+      if (!(await requireLogin())) return;
+      const q = new URLSearchParams(location.search).get("q");
+      if (q) { history.replaceState(null, "", "/chat"); enviar(q); }
+      entrada.focus();
+    })();
+  </script>
+</body>
+</html>

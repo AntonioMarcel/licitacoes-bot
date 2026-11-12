@@ -1,0 +1,94 @@
+"""Backend FastAPI: serve o front-end e faz a ponte segura com o n8n.
+
+Rodar: .venv\\Scripts\\python -m uvicorn app.main:app --reload --port 8000
+"""
+import os
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from supabase import create_client
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
+load_dotenv(ROOT / ".env")
+
+SUPABASE_URL = os.environ["SUPABASE_URL"]
+SUPABASE_PUBLISHABLE_KEY = os.environ["SUPABASE_PUBLISHABLE_KEY"]
+N8N_WEBHOOK_URL = os.environ["N8N_WEBHOOK_URL"]
+N8N_WEBHOOK_SECRET = os.environ["N8N_WEBHOOK_SECRET"]
+
+# Cliente com chave secreta: só no servidor (valida tokens e lê a base da lei)
+sb = create_client(SUPABASE_URL, os.environ["SUPABASE_SERVICE_ROLE_KEY"])
+
+app = FastAPI(title="Assistente de Licitações - Lei 14.133/2021")
+
+
+# ---------------------------------------------------------------- API
+@app.get("/api/config")
+def config():
+    """Dados públicos para o supabase-js do navegador (nunca a chave secreta)."""
+    return {"supabaseUrl": SUPABASE_URL, "supabaseKey": SUPABASE_PUBLISHABLE_KEY}
+
+
+@app.get("/api/temas")
+def listar_temas():
+    return (sb.table("temas_home")
+            .select("slug,titulo,descricao_curta,icone,artigo_inicio,artigo_fim")
+            .order("ordem").execute().data)
+
+
+@app.get("/api/temas/{slug}")
+def detalhar_tema(slug: str):
+    tema = sb.table("temas_home").select("*").eq("slug", slug).limit(1).execute().data
+    if not tema:
+        raise HTTPException(404, "Tema não encontrado")
+    tema = tema[0]
+    tema["artigos"] = (sb.table("artigos").select("rotulo,texto,caminho,vetado")
+                       .eq("norma_id", tema["norma_id"])
+                       .gte("numero", tema["artigo_inicio"]).lte("numero", tema["artigo_fim"])
+                       .order("ordem").execute().data)
+    return tema
+
+
+class ChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+    session_id: str = Field(min_length=8, max_length=100)
+
+
+@app.post("/api/chat")
+def chat(body: ChatIn, authorization: str = Header(default="")):
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        raise HTTPException(401, "Faça login para usar o assistente.")
+    try:
+        user = sb.auth.get_user(token).user
+    except Exception:
+        raise HTTPException(401, "Sessão expirada. Faça login novamente.")
+
+    try:
+        r = requests.post(
+            N8N_WEBHOOK_URL,
+            headers={"X-Api-Key": N8N_WEBHOOK_SECRET},
+            json={"message": body.message, "session_id": body.session_id, "user_id": user.id},
+            timeout=120,
+        )
+        r.raise_for_status()
+        return {"output": r.json().get("output", ""), "session_id": body.session_id}
+    except requests.Timeout:
+        raise HTTPException(504, "O assistente demorou demais para responder. Tente novamente.")
+    except Exception:
+        raise HTTPException(502, "Não foi possível falar com o assistente agora. Tente novamente.")
+
+
+# ---------------------------------------------------------------- Páginas
+PAGINAS = {"/": "index.html", "/login": "login.html", "/cadastro": "cadastro.html", "/chat": "chat.html"}
+
+for rota, arquivo in PAGINAS.items():
+    app.add_api_route(rota, (lambda f=arquivo: FileResponse(WEB / f)), include_in_schema=False)
+
+app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
