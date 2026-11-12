@@ -244,6 +244,35 @@ h1, h2, h3 { text-wrap: balance; }
 .citados span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.45; color: var(--cinza); }
 .citados button:hover span { color: var(--tinta); }
 
+/* Rascunho de documento gerado no chat */
+.documento {
+  margin-top: var(--s4); max-width: 64ch; padding: var(--s3) var(--s4) var(--s4);
+  border: 1px solid var(--tinta); background: #fff;
+}
+.documento h3 { font: 600 22px/1.25 var(--serif); margin: 4px 0 2px; }
+.documento p { margin: 0 0 10px; font-size: 16px; }
+.documento .documento-fund { font-size: 14px; color: var(--cinza); margin-bottom: var(--s3); }
+.documento .documento-pend { color: var(--tinta-2); }
+.documento .btn { margin-top: 6px; }
+
+/* ---------- Modelos ---------- */
+.modelo { border-top: 1px solid var(--fio); padding: var(--s4) 0; }
+.modelo:first-of-type { border-top: 2px solid var(--tinta); }
+.modelo h2 { font: 600 24px/1.25 var(--serif); margin: 0 0 4px; }
+.modelo .fund { font-size: 14px; color: var(--verm); margin: 0 0 var(--s2); font-family: var(--cond); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.modelo p { margin: 0 0 var(--s3); max-width: 62ch; color: var(--tinta-2); }
+.modelo .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+.modelo details { margin-top: var(--s3); }
+.modelo summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.modelo summary::-webkit-details-marker { display: none; }
+.modelo summary .ico { transition: transform .2s ease-out; }
+.modelo details[open] summary .ico { transform: rotate(180deg); }
+.modelo ol { margin: var(--s2) 0 0; padding-left: 24px; font-size: 15px; }
+.modelo li { margin-bottom: 4px; }
+.modelo li::marker { color: var(--cinza); font-variant-numeric: tabular-nums; }
+.modelo li small { color: var(--cinza); }
+.modelo li .obr { color: var(--verm); font: 600 12px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
+
 /* ---------- Leitor: painel com o texto da lei ---------- */
 .leitor {
   position: fixed; top: var(--topo); right: 0; bottom: 0; z-index: 40;
@@ -343,6 +372,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 520px) {
   .uf-longo { display: none; }
   .uf-curto { display: inline; }
+  .nav a[href="/cadastro"] { display: none; }
   .marca b { font-size: 17px; }
 }
 

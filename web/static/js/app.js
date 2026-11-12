@@ -30,7 +30,7 @@ async function renderNav(ativo) {
   const session = await getSession();
   const link = (href, txt, id) =>
     `<a href="${href}" class="${ativo === id ? "ativo" : ""}"${ativo === id ? ' aria-current="page"' : ""}>${txt}</a>`;
-  let html = link("/", "Temas", "home") + link("/chat", "Assistente", "chat");
+  let html = link("/", "Temas", "home") + link("/modelos", "Modelos", "modelos") + link("/chat", "Assistente", "chat");
   if (session) {
     const nome = session.user.user_metadata?.nome || session.user.email;
     html += `<span class="usuario" title="${escapeHtml(nome)}">${escapeHtml(nome)}</span><button id="sair" type="button">Sair</button>`;
@@ -64,6 +64,7 @@ const ICONES = {
   copiar: '<rect x="9" y="9" width="11" height="11"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',
   abrir: '<path d="M6 9l6 6 6-6"/>',
   nova: '<path d="M12 5v14M5 12h14"/>',
+  baixar: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
 };
 const icone = (nome) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
 
@@ -260,4 +261,73 @@ async function abrirArtigo(num, { perguntar = true } = {}) {
   } catch (e) {
     corpo.innerHTML = `<p class="carregando">${escapeHtml(e.message)} Tente de novo em instantes.</p>`;
   }
+}
+
+// ---------------------------------------------------------------- Modelos de documentos
+let _catalogo = null;
+function obterCatalogo() {
+  if (!_catalogo) _catalogo = fetch("/api/modelos").then((r) => r.json()).catch((e) => { _catalogo = null; throw e; });
+  return _catalogo;
+}
+
+// Separa o bloco ```documento {json}``` que o agente anexa ao fim da resposta.
+function extrairDocumento(texto) {
+  const m = String(texto || "").match(/```documento\s*([\s\S]*?)```/);
+  if (!m) return { texto, doc: null, invalido: false };
+  const limpo = texto.replace(m[0], "").trim();
+  try {
+    const doc = JSON.parse(m[1]);
+    if (!doc || typeof doc.tipo !== "string") throw new Error();
+    return { texto: limpo, doc, invalido: false };
+  } catch {
+    return { texto: limpo, doc: null, invalido: true };
+  }
+}
+
+async function baixarDocx(slug, corpo, botao) {
+  const original = botao.innerHTML;
+  botao.disabled = true;
+  botao.textContent = "Gerando…";
+  try {
+    const r = corpo
+      ? await fetch(`/api/modelos/${slug}/docx`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+      : await fetch(`/api/modelos/${slug}/docx`);
+    if (!r.ok) throw new Error();
+    const nome = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || `${slug}.docx`;
+    const url = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement("a"), { href: url, download: nome });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    botao.innerHTML = original;
+  } catch {
+    botao.textContent = "Falhou. Tente de novo";
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+async function cartaoDocumento(doc, invalido) {
+  const div = document.createElement("div");
+  div.className = "documento";
+  let cat = [];
+  try { cat = await obterCatalogo(); } catch { /* segue com o aviso abaixo */ }
+  const modelo = doc && cat.find((m) => m.slug === doc.tipo);
+  if (!modelo) {
+    div.innerHTML = `<p class="rotulo">Rascunho em Word</p>
+      <p>Não consegui montar o rascunho a partir desta conversa. Os modelos em branco estão na página <a href="/modelos">Modelos</a>.</p>`;
+    return invalido || doc ? div : null;
+  }
+  const campos = Object.fromEntries(Object.entries(doc.campos || {}).filter(([k, v]) => typeof v === "string" && v.trim()));
+  const preenchidas = modelo.lista.filter((s) => campos[s.id]);
+  const pendentes = modelo.lista.length - preenchidas.length;
+  div.innerHTML = `
+    <p class="rotulo">Rascunho em Word</p>
+    <h3>${escapeHtml(modelo.nome)}</h3>
+    <p class="documento-fund">${escapeHtml(modelo.fundamento)}</p>
+    ${preenchidas.length ? `<p><strong>Preenchido com o que você informou:</strong> ${preenchidas.map((s) => escapeHtml(s.titulo)).join("; ")}.</p>` : ""}
+    <p class="documento-pend">${pendentes} ${pendentes === 1 ? "seção fica marcada" : "seções ficam marcadas"} como [a preencher], com o texto da lei correspondente.</p>
+    <button type="button" class="btn">${icone("baixar")}Baixar .docx</button>`;
+  div.querySelector("button").addEventListener("click", (e) =>
+    baixarDocx(modelo.slug, { campos, cabecalho: doc.cabecalho || {} }, e.currentTarget));
+  return div;
 }

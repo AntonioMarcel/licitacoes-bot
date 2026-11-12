@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelos · Assistente de Licitações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/"><b>Assistente de Licitações</b><span>Lei nº 14.133/2021 · <span class="uf-longo">Minas Gerais</span><span class="uf-curto">MG</span></span></a>
+    <nav class="nav" id="nav" aria-label="Principal"></nav>
+  </header>
+
+  <div class="folha">
+    <aside class="margem" aria-label="Como usar">
+      <div class="margem-fixa">
+        <p class="nota"><strong>Como usar</strong>Baixe o modelo em branco, ou descreva a contratação ao assistente: ele preenche as seções sobre as quais você informou algo e deixa as demais marcadas.</p>
+      </div>
+    </aside>
+
+    <main class="texto">
+      <section class="abertura">
+        <h1>Modelos de documentos</h1>
+        <p>Cada modelo segue os elementos que a Lei nº 14.133/2021 exige para o documento. Cada seção traz o texto do inciso ou da alínea correspondente e um espaço para preencher.</p>
+      </section>
+      <div id="lista" class="indice" aria-live="polite"><p class="vazio-lista">Carregando modelos…</p></div>
+    </main>
+
+    <aside class="margem-dir" aria-label="Notas">
+      <div class="margem-fixa">
+        <p class="nota"><strong>Minas Gerais</strong>Observe também a regulamentação estadual e os modelos adotados pelo seu órgão.</p>
+        <p class="nota"><strong>Aviso</strong>Modelos informativos de um projeto independente. Não substituem a análise da assessoria jurídica do órgão.</p>
+      </div>
+    </aside>
+    <div class="abas" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    renderNav("modelos");
+    const lista = document.getElementById("lista");
+    const exemplo = {
+      etp: "Preciso de um ETP para aquisição de 200 notebooks para as escolas estaduais da regional de Juiz de Fora",
+      tr: "Preciso de um termo de referência para manutenção preventiva de 40 aparelhos de ar-condicionado por 12 meses",
+      "contratacao-direta": "Preciso instruir uma inexigibilidade para contratar palestrante com notória especialização",
+      "projeto-basico": "Preciso de um projeto básico para a reforma da cobertura de uma escola estadual",
+      anteprojeto: "Preciso de um anteprojeto para construção de uma unidade de saúde em contratação integrada",
+      "matriz-de-riscos": "Preciso de uma matriz de riscos para contrato de obra de pavimentação",
+      "estimativa-de-precos": "Preciso registrar a pesquisa de preços para compra de 500 resmas de papel A4",
+      "minuta-de-contrato": "Preciso de uma minuta de contrato de prestação de serviço de limpeza por 12 meses",
+      "termo-de-recebimento": "Preciso de um termo de recebimento definitivo para entrega de 200 notebooks",
+    };
+
+    obterCatalogo().then((cat) => {
+      lista.innerHTML = cat.map((m) => `
+        <section class="modelo">
+          <h2>${escapeHtml(m.nome)}</h2>
+          <p class="fund">${escapeHtml(m.fundamento)}</p>
+          <p>${escapeHtml(m.descricao)}</p>
+          <div class="acoes">
+            <button type="button" class="btn" data-slug="${m.slug}">${icone("baixar")}Baixar modelo (.docx)</button>
+            <a class="btn-texto" href="/chat?q=${encodeURIComponent(exemplo[m.slug] || `Preciso de um ${m.nome}`)}">Preencher com o assistente${icone("seta")}</a>
+          </div>
+          <details>
+            <summary class="rotulo">${m.secoes} seções${m.obrigatorias ? ` · ${m.obrigatorias} obrigatórias` : ""}${icone("abrir")}</summary>
+            <ol>${m.lista.map((s) => `<li>${escapeHtml(s.titulo)} <small>· ${escapeHtml(s.fundamento)}</small>${s.obrigatorio ? '<span class="obr">Obrigatório</span>' : ""}</li>`).join("")}</ol>
+          </details>
+        </section>`).join("");
+    }).catch(() => { lista.innerHTML = `<p class="vazio-lista">Não foi possível carregar os modelos. Recarregue a página.</p>`; });
+
+    lista.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-slug]");
+      if (b) baixarDocx(b.dataset.slug, null, b);
+    });
+  </script>
+</body>
+</html>

@@ -17,6 +17,10 @@ geradas a partir do texto da lei (RAG) e sempre citam o fundamento legal.
 - **Home com temas**: 17 cards temáticos (Fase Preparatória, Contratação Direta, Sanções...).
   Cada card abre um resumo didático, o texto integral dos artigos e um atalho para perguntar ao
   assistente sobre o tema.
+- **Modelos de documentos**: página com ETP, Termo de Referência e Instrução de Contratação Direta em
+  Word (.docx), cada seção ligada ao inciso ou alínea da lei. No chat, ao pedir um desses documentos, o
+  agente devolve um rascunho com as seções que o servidor descreveu já preenchidas; o resto fica
+  marcado como [a preencher]. O catálogo fica em `app/modelos.py`.
 - **Contas**: cadastro (nome, órgão), login e logout com Supabase Auth.
 - **Registro das conversas**: cada pergunta e resposta é gravada com o tempo de geração. Cada
   usuário só acessa os próprios dados (Row Level Security).
@@ -73,6 +77,7 @@ Resultado: 196 artigos, 55 itens de estrutura e 267 trechos vetorizados.
 
 ```
 app/main.py                    Backend FastAPI (API + páginas)
+app/modelos.py                 Catálogo de modelos (ETP, TR, contratação direta) e gerador .docx
 web/                           Front-end: index, login, cadastro, chat, CSS e JS
 schema.sql                     Tabelas, função match_documents e políticas RLS
 scripts/
