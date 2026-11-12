@@ -43,8 +43,10 @@ Fazer **nesta ordem**, na mesma conversa:
 | 4 | `O que é SRP e quando posso usar?` | Entende a **sigla**; aviso sobre a **regulamentação de MG** |
 
 Se sobrar tempo, mostrar o comportamento seguro:
-- `Qual o limite de dispensa para compras?`: dá o valor original e avisa que ele é **atualizado por decreto**.
-- `Qual a capital da Austrália?`: deve dizer que não encontrou a resposta na lei, em vez de inventar.
+- `Qual o limite de dispensa para compras?`: dá o valor original (R$ 50 mil, art. 75, II), avisa que ele é
+  **atualizado por decreto** e cita o § 2º (valores em dobro para consórcios e agências executivas).
+
+> Evite perguntas fora do tema (ex.: "capital da Austrália"): hoje o agente responde de conhecimento geral.
 
 ## 5. Por dentro (2 min)
 
