@@ -17,7 +17,7 @@ colors:
   tinta-2: "#3B3B37"
   cinza: "#66665F"
   fio: "#DDDCD4"
-  fio-campo: "#BDBCB3"
+  fio-campo: "#8A8981"
   ok: "#2F6B45"
 typography:
   display:
@@ -168,7 +168,7 @@ Papel quase branco, tinta quase preta e um vermelhão de impressão; cinco tons 
 - **Tinta Secundária** (`tinta-2`): textos de abertura (lede), itens de navegação em repouso, citação em bloco.
 - **Cinza de Margem** (`cinza`): notas, descrições de entradas, resumos dos artigos citados, rótulos neutros, dicas.
 - **Fio** (`fio`): filetes de 1px entre trocas, entradas, linhas de tabela e colunas da folha.
-- **Fio de Campo** (`fio-campo`): borda de 1px dos campos de texto em repouso.
+- **Fio de Campo** (`fio-campo`): borda de 1px dos campos de texto em repouso. Mantém 3,4:1 sobre o papel e o branco (WCAG 1.4.11).
 - **Verde de Confirmação** (`ok`): somente para mensagens de sucesso em formulários.
 
 ### Named Rules

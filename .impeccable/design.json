@@ -232,7 +232,7 @@
       "fio-campo": {
         "role": "neutral",
         "displayName": "Fio de Campo",
-        "canonical": "#BDBCB3",
+        "canonical": "#8A8981",
         "tonalRamp": [
           "#0C0B09",
           "#272722",
@@ -367,7 +367,7 @@
       "refersTo": "input",
       "description": "Campo de formulário com rótulo condensado.",
       "html": "<div class=\"ds-campo\"><label class=\"ds-rotulo\" for=\"ds-email\">E-mail</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\"></div>",
-      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-rotulo{display:block;margin-bottom:6px;font:600 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);} .ds-input{width:100%;box-sizing:border-box;font:400 17px/1.4 var(--serif);color:var(--tinta);background:#fff;border:1px solid #BDBCB3;border-radius:0;padding:11px 12px;} .ds-input:hover{border-color:var(--tinta-2);} .ds-input:focus{outline:2px solid var(--verm);outline-offset:-1px;border-color:var(--verm);}"
+      "css": ":host{--papel:#FBFBF8;--papel-2:#F2F1EB;--tinta:#1A1A1A;--tinta-2:#3B3B37;--cinza:#66665F;--fio:#DDDCD4;--verm:#C8321E;--verm-escuro:#A3260F;--verm-claro:#F8E4DF;--t1:#B8892B;--t2:#2F5D8A;--t3:#3D7A55;--t4:#8C3B5E;--t5:#6B6B66;--serif:'Source Serif 4','Iowan Old Style',Georgia,serif;--cond:'Archivo Narrow','Arial Narrow',sans-serif;} .ds-rotulo{display:block;margin-bottom:6px;font:600 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);} .ds-input{width:100%;box-sizing:border-box;font:400 17px/1.4 var(--serif);color:var(--tinta);background:#fff;border:1px solid #8A8981;border-radius:0;padding:11px 12px;} .ds-input:hover{border-color:var(--tinta-2);} .ds-input:focus{outline:2px solid var(--verm);outline-offset:-1px;border-color:var(--verm);}"
     },
     {
       "name": "Navegação do topo",

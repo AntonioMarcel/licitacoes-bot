@@ -14,6 +14,7 @@
   <script src="/static/js/app.js"></script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="/"><b>Assistente de Licitações</b><span>Lei nº 14.133/2021 · <span class="uf-longo">Minas Gerais</span><span class="uf-curto">MG</span></span></a>
     <nav class="nav" id="nav" aria-label="Principal"></nav>
@@ -26,7 +27,7 @@
       </div>
     </aside>
 
-    <main class="texto">
+    <main class="texto" id="conteudo" tabindex="-1">
       <section class="abertura">
         <h1>A Nova Lei de Licitações, explicada para quem contrata</h1>
         <p>Explore os principais temas da Lei nº 14.133/2021 ou pergunte ao assistente. As respostas são baseadas no texto da lei e citam o fundamento legal.</p>
@@ -40,7 +41,7 @@
         <input class="filtro" id="busca" type="search" placeholder="Ex.: dispensa, ETP, sanções" autocomplete="off">
         <span class="rotulo contagem" id="contagem" aria-live="polite"></span>
       </div>
-      <div id="indice" class="indice" aria-live="polite"><p class="vazio-lista">Carregando temas…</p></div>
+      <div id="indice" class="indice"><p class="vazio-lista">Carregando temas…</p></div>
     </main>
 
     <aside class="margem-dir" aria-label="Notas">

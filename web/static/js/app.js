@@ -82,8 +82,8 @@ const corTitulo = (t) => (t ? `var(--t${t.n})` : "var(--verm)");
 // Abas de dedo, um Título por aba
 function renderAbas(el, { ativos = [], href = (t) => `/#titulo-${t.n}` } = {}) {
   el.innerHTML = TITULOS.map((t) => `
-    <a class="aba${ativos.includes(t.n) ? " ativa" : ""}" data-t="${t.n}" href="${href(t)}"
-       title="Título ${t.rom} · ${t.nome} (arts. ${t.ini} a ${t.fim})">Tít. ${t.rom}</a>`).join("");
+    <a class="aba${ativos.includes(t.n) ? " ativa" : ""}" data-t="${t.n}" href="${href(t)}"${ativos.includes(t.n) ? ' aria-current="true"' : ""}
+       aria-label="Título ${t.rom}: ${t.nome}, arts. ${t.ini} a ${t.fim}" title="Título ${t.rom} · ${t.nome} (arts. ${t.ini} a ${t.fim})">Tít. ${t.rom}</a>`).join("");
 }
 
 function faixaArtigos(nums) {
@@ -178,9 +178,11 @@ async function copiar(texto, botao) {
     await navigator.clipboard.writeText(texto);
     const original = botao.innerHTML;
     botao.textContent = "Copiado";
+    anunciar("Copiado para a área de transferência.");
     setTimeout(() => (botao.innerHTML = original), 1600);
   } catch {
     botao.textContent = "Não foi possível copiar";
+    anunciar("Não foi possível copiar.");
   }
 }
 
@@ -191,7 +193,8 @@ function leitor() {
   if (_leitor) return _leitor;
   _leitor = document.createElement("aside");
   _leitor.className = "leitor";
-  _leitor.setAttribute("aria-label", "Texto da lei");
+  _leitor.setAttribute("role", "dialog");
+  _leitor.setAttribute("aria-labelledby", "leitor-rotulo");
   _leitor.innerHTML = `
     <div class="leitor-topo"><span class="rotulo" id="leitor-rotulo"></span>
       <button type="button" class="leitor-fechar" aria-label="Fechar">${icone("fechar")}</button></div>
@@ -230,6 +233,10 @@ function abrirLeitor({ rotulo, cor, html, largo = false, titulo = null }) {
   corpo.innerHTML = html;
   corpo.scrollTop = 0;
   el.classList.add("aberto");
+  // No celular o painel cobre a tela: vira modal e o fundo deixa de receber foco
+  const modal = matchMedia("(max-width: 860px)").matches;
+  el.setAttribute("aria-modal", String(modal));
+  document.querySelectorAll("body > .topo, body > .folha, body > .pular").forEach((n) => (n.inert = modal));
   el.querySelector(".leitor-fechar").focus({ preventScroll: true });
   return corpo;
 }
@@ -237,6 +244,7 @@ function abrirLeitor({ rotulo, cor, html, largo = false, titulo = null }) {
 function fecharLeitor() {
   if (!_leitor) return;
   _leitor.classList.remove("aberto");
+  document.querySelectorAll("body > .topo, body > .folha, body > .pular").forEach((n) => (n.inert = false));
   restaurarAbas();
   _origem?.focus?.({ preventScroll: true });
 }
@@ -288,6 +296,7 @@ async function baixarDocx(slug, corpo, botao) {
   const original = botao.innerHTML;
   botao.disabled = true;
   botao.textContent = "Gerando…";
+  anunciar("Gerando o documento.");
   try {
     const r = corpo
       ? await fetch(`/api/modelos/${slug}/docx`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
@@ -299,8 +308,10 @@ async function baixarDocx(slug, corpo, botao) {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     botao.innerHTML = original;
+    anunciar(`Documento ${nome} baixado.`);
   } catch {
     botao.textContent = "Falhou. Tente de novo";
+    anunciar("Não foi possível gerar o documento. Tente de novo.");
   } finally {
     botao.disabled = false;
   }
@@ -331,3 +342,23 @@ async function cartaoDocumento(doc, invalido) {
     baixarDocx(modelo.slug, { campos, cabecalho: doc.cabecalho || {} }, e.currentTarget));
   return div;
 }
+
+// ---------------------------------------------------------------- Acessibilidade
+// Região única para anúncios curtos a leitores de tela (cópia, download, estado da resposta)
+let _anuncio = null;
+function anunciar(texto) {
+  if (!_anuncio) {
+    _anuncio = Object.assign(document.createElement("div"), { className: "so-leitor" });
+    _anuncio.setAttribute("role", "status");
+    document.body.appendChild(_anuncio);
+  }
+  _anuncio.textContent = "";
+  setTimeout(() => (_anuncio.textContent = texto), 60);
+}
+
+// O topo pode crescer (letra ampliada, quebra de linha no celular): mede a altura real
+document.addEventListener("DOMContentLoaded", () => {
+  const topo = document.querySelector(".topo");
+  if (!topo || !window.ResizeObserver) return;
+  new ResizeObserver(() => document.documentElement.style.setProperty("--topo", `${topo.offsetHeight}px`)).observe(topo);
+});

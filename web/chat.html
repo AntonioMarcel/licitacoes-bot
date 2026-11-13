@@ -14,6 +14,7 @@
   <script src="/static/js/app.js"></script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="/"><b>Assistente de Licitações</b><span>Lei nº 14.133/2021 · <span class="uf-longo">Minas Gerais</span><span class="uf-curto">MG</span></span></a>
     <nav class="nav" id="nav" aria-label="Principal"></nav>
@@ -28,7 +29,7 @@
       </div>
     </aside>
 
-    <main class="texto">
+    <main class="texto" id="conteudo" tabindex="-1">
       <h1 class="so-leitor">Assistente</h1>
       <div class="cabeco" id="cabeco" hidden><span></span><span></span></div>
 
@@ -126,7 +127,8 @@
       const troca = document.createElement("article");
       troca.className = "troca";
       troca.innerHTML = `<h2 class="pergunta"></h2>
-        <div class="resposta" aria-live="polite"><div class="consultando"><span class="rotulo">Consultando o texto da lei · <span class="tempo">0 s</span></span></div></div>`;
+        <div class="resposta"><div class="consultando"><span class="rotulo">Consultando o texto da lei<span aria-hidden="true"> · <span class="tempo">0 s</span></span></span></div></div>`;
+      anunciar("Consultando o texto da lei.");
       troca.querySelector(".pergunta").textContent = texto;
       conversa.appendChild(troca);
       troca.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -140,6 +142,7 @@
         if (seg >= 20 && !resposta.querySelector(".demora"))
           resposta.querySelector(".consultando")?.insertAdjacentHTML("beforeend",
             `<p class="demora">O primeiro acesso do dia pode levar até um minuto, enquanto o servidor inicia.</p>`);
+        if (seg === 20) anunciar("O primeiro acesso do dia pode levar até um minuto.");
       }, 1000);
 
       try {
@@ -160,11 +163,13 @@
           if (cartao) resposta.appendChild(cartao);
         }
         resposta.insertAdjacentHTML("beforeend", `<p class="nota so-mobile aviso-resposta">Conteúdo informativo. Não substitui a análise da assessoria jurídica do órgão.</p>`);
+        anunciar(`Resposta pronta${nums.length ? `, com ${nums.length} ${nums.length === 1 ? "artigo citado" : "artigos citados"}` : ""}${doc ? ". Há um rascunho em Word para baixar" : ""}.`);
         atualizarCabeco(nums);
         atualizarCitados(nums);
       } catch (err) {
         resposta.classList.add("erro");
         resposta.textContent = err.message;
+        anunciar(err.message);
       } finally {
         clearInterval(relogio);
         ocupado = false; btnEnviar.disabled = false;
