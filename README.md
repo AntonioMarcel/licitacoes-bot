@@ -164,8 +164,9 @@ No plano free, o serviço "dorme" após 15 minutos sem acesso, e o primeiro aces
 
 ## Próximos passos
 
-1. **Ingestão genérica**: carregar novas normas com um comando (`--sigla`, `--arquivo`).
-2. **Normas de MG** e jurisprudência (TCE-MG, TCU).
+1. **Base normativa ampliada (versão 2)**: normas de MG enviadas por administradores, com revisão e
+   processamento automático. Plano detalhado em [docs/PLANO_BASE_NORMATIVA.md](docs/PLANO_BASE_NORMATIVA.md).
+2. **Jurisprudência** (TCE-MG, TCU).
 3. **Histórico na interface**: barra lateral com as conversas do usuário.
-4. **Geração de documentos**: termo de referência em PDF a partir da conversa (art. 6º, XXIII).
+4. **Novos modelos de documentos**: edital (art. 25) e, com a regulamentação estadual na base, DFD e PCA.
 5. **Avaliação contínua**: bateria de perguntas com o artigo esperado, rodada a cada mudança no prompt.
