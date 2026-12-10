@@ -6,8 +6,23 @@ geradas a partir do texto da lei (RAG) e sempre citam o fundamento legal.
 
 **Produção:** https://licitacoes-bot-q3bl.onrender.com
 
+> ⚠️ **Situação em dezembro de 2026: o chat está fora do ar.** O n8n Cloud e a chave da OpenAI eram
+> licenças do treinamento e foram desativadas. O código está completo, mas o assistente só volta a
+> responder com contas próprias nesses serviços. Veja [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md).
+
 > Projeto final do treinamento Le Wagon. Conteúdo informativo: não substitui a análise da
 > assessoria jurídica do órgão.
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/DOCUMENTACAO_TECNICA.md](docs/DOCUMENTACAO_TECNICA.md) | Como o projeto foi construído, etapa por etapa, com as decisões e as lições aprendidas |
+| [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md) | Serviços e licenças necessários em produção, opções gratuitas e suas limitações |
+| [SETUP_SUPABASE.md](SETUP_SUPABASE.md) · [SETUP_N8N.md](SETUP_N8N.md) | Passo a passo de configuração |
+| [PRODUCT.md](PRODUCT.md) · [DESIGN.md](DESIGN.md) | Definição do produto e sistema de design |
+| [ROTEIRO_DEMO.md](ROTEIRO_DEMO.md) | Roteiro da apresentação final |
+| [docs/PLANO_BASE_NORMATIVA.md](docs/PLANO_BASE_NORMATIVA.md) | Plano da versão 2 (novas normas na base) |
 
 ## Funcionalidades
 
@@ -17,8 +32,9 @@ geradas a partir do texto da lei (RAG) e sempre citam o fundamento legal.
 - **Home com temas**: 17 cards temáticos (Fase Preparatória, Contratação Direta, Sanções...).
   Cada card abre um resumo didático, o texto integral dos artigos e um atalho para perguntar ao
   assistente sobre o tema.
-- **Modelos de documentos**: página com ETP, Termo de Referência e Instrução de Contratação Direta em
-  Word (.docx), cada seção ligada ao inciso ou alínea da lei. No chat, ao pedir um desses documentos, o
+- **Modelos de documentos**: página com 9 modelos em Word (.docx): ETP, Termo de Referência, Instrução de
+  Contratação Direta, Projeto Básico, Anteprojeto, Matriz de Riscos, Estimativa de Preços, Minuta de
+  Contrato e Termo de Recebimento, cada seção ligada ao inciso ou alínea da lei. No chat, ao pedir um desses documentos, o
   agente devolve um rascunho com as seções que o servidor descreveu já preenchidas; o resto fica
   marcado como [a preencher]. O catálogo fica em `app/modelos.py`.
 - **Contas**: cadastro (nome, órgão), login e logout com Supabase Auth.
@@ -77,7 +93,7 @@ Resultado: 196 artigos, 55 itens de estrutura e 267 trechos vetorizados.
 
 ```
 app/main.py                    Backend FastAPI (API + páginas)
-app/modelos.py                 Catálogo de modelos (ETP, TR, contratação direta) e gerador .docx
+app/modelos.py                 Catálogo dos 9 modelos de documentos e gerador .docx
 web/                           Front-end: index, login, cadastro, chat, CSS e JS
 schema.sql                     Tabelas, função match_documents e políticas RLS
 scripts/
@@ -92,6 +108,9 @@ n8n_workflow_licitacoes.json   Workflow para importar no n8n
 prompts/system_prompt_agente.md  Prompt de sistema do agente
 render.yaml                    Configuração de deploy no Render
 SETUP_SUPABASE.md · SETUP_N8N.md  Guias de configuração
+docs/                          Documentação técnica, infraestrutura e licenças, plano da v2
+PRODUCT.md · DESIGN.md         Produto e sistema de design (gerados com a skill impeccable)
+.impeccable/                   Tokens de design e briefing da interface
 ```
 
 ### Banco de dados
@@ -108,7 +127,8 @@ SETUP_SUPABASE.md · SETUP_N8N.md  Guias de configuração
 
 ## Como rodar localmente
 
-Pré-requisitos: Python 3.13 ou mais recente, uma conta no Supabase, uma no n8n Cloud e uma chave da OpenAI.
+Pré-requisitos: Python 3.13 ou mais recente, uma conta no Supabase, um n8n (Cloud ou self-hosted) e uma
+chave da OpenAI. Todos com contas próprias: veja [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md).
 
 ```powershell
 git clone https://github.com/AntonioMarcel/licitacoes-bot.git
@@ -156,6 +176,8 @@ No plano free, o serviço "dorme" após 15 minutos sem acesso, e o primeiro aces
 
 ## Limitações conhecidas
 
+- O chat depende de serviços pagos (provedor de IA e n8n). Sem contas ativas, o site abre, mas o
+  assistente não responde.
 - Base restrita à Lei 14.133/2021. Decretos de MG, normas da SEPLAG e jurisprudência ainda não fazem parte da base.
 - Valores monetários (ex.: limites de dispensa) aparecem com a redação original; a atualização
   anual por decreto é apenas sinalizada.
@@ -164,6 +186,8 @@ No plano free, o serviço "dorme" após 15 minutos sem acesso, e o primeiro aces
 
 ## Próximos passos
 
+0. **Reativar o chat com contas próprias**, hospedando o n8n numa VM ou levando o agente para dentro do
+   FastAPI. Caminho detalhado em [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md).
 1. **Base normativa ampliada (versão 2)**: normas de MG enviadas por administradores, com revisão e
    processamento automático. Plano detalhado em [docs/PLANO_BASE_NORMATIVA.md](docs/PLANO_BASE_NORMATIVA.md).
 2. **Jurisprudência** (TCE-MG, TCU).

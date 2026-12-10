@@ -1,5 +1,9 @@
 # Roteiro da demo (3 minutos)
 
+> **Desde dezembro de 2026 o chat está fora do ar** (as licenças do n8n e da OpenAI usadas no treinamento
+> foram desativadas). Para repetir esta demo, reative os serviços antes:
+> [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md#5-como-reativar-este-projeto-caminho-mais-curto).
+
 Regras da apresentação: no máximo **3 minutos**, começar pela usuária e pela dor dela, mostrar o
 **caminho feliz** com começo, meio e fim, falar **em primeira pessoa**, ir direto ao login e não
 terminar com "é isso aí".

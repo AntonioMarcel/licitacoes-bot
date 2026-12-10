@@ -38,14 +38,21 @@ Execute o script só uma vez: rodá-lo de novo dá erro porque as tabelas já ex
 2. Para a demo, recomendo **desligar "Confirm email"** (evita depender da caixa de e-mail e do limite de envios do Supabase). Em produção, religue.
 3. **Authentication > URL Configuration**: em **Site URL** coloque `http://localhost:8000` (o FastAPI local). Quando houver URL de produção, adicione-a em **Redirect URLs**.
 
-## 5. Credencial do Supabase no n8n Cloud (adiantar para a Fase 3)
-1. No n8n Cloud: **Credentials > Add credential > Supabase API**.
+## 5. Credencial do Supabase no n8n
+1. No n8n: **Credentials > Add credential > Supabase API**.
 2. **Host**: o `SUPABASE_URL`. **Service Role Secret**: a chave secreta.
 3. Salve com o nome `Supabase licitacoes`.
 4. Crie também uma credencial **OpenAI** com a sua `OPENAI_API_KEY`, se ainda não tiver.
 
-## Pronto?
-Me avise quando:
-- o `schema.sql` tiver rodado sem erro;
-- o `.env` estiver preenchido;
-- o HTML da lei estiver na raiz do projeto (ex.: `L14133.htm`, ou ajuste `LEI_HTML_PATH`).
+## 6. Conferência final
+Antes de seguir para a carga dos dados (scripts 01 a 04, no [README](README.md#como-rodar-localmente)):
+- o `schema.sql` rodou sem erro;
+- o `.env` está preenchido;
+- o HTML da lei está na raiz do projeto (`L14133.html`, ou ajuste `LEI_HTML_PATH`).
+
+## Plano gratuito: o que esperar
+- O projeto é **pausado depois de um período sem uso**. Se o site parar de carregar os temas ou o login,
+  abra o painel do Supabase e reative o projeto.
+- O envio de e-mails de autenticação tem limite baixo por hora; por isso a confirmação de e-mail foi
+  desligada na demo.
+- Para uso contínuo, veja [docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md).

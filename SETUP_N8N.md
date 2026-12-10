@@ -1,4 +1,29 @@
-# Passo a passo: importar o workflow no n8n Cloud
+# Passo a passo: importar o workflow no n8n
+
+Vale para o n8n Cloud (pago após o período de teste) e para o n8n self-hosted (gratuito, mas precisa de
+um servidor sempre ligado com HTTPS). Comparação em
+[docs/INFRAESTRUTURA_E_LICENCAS.md](docs/INFRAESTRUTURA_E_LICENCAS.md#24-orquestrador-do-agente-n8n).
+
+## 0. De onde vem o workflow
+
+O arquivo `n8n_workflow_licitacoes.json` é **gerado** por `scripts/gerar_workflow_n8n.py`, que contém o
+prompt do agente e todos os nós. Para mudar o modelo, o prompt ou um nó, edite o script e gere de novo:
+
+```
+.venv\Scripts\python scripts\gerar_workflow_n8n.py n8n_workflow_licitacoes.json
+```
+
+Depois, reimporte o arquivo (passo 2). Se só o prompt mudou, basta colar o conteúdo de
+`prompts/system_prompt_agente.md` no campo **System Message** do nó **AI Agent**. Mudanças feitas só no
+editor do n8n se perdem na próxima geração; leve-as para o script.
+
+### n8n self-hosted (opcional)
+
+A forma mais simples é o Docker (`docker run -it --rm -p 5678:5678 -v n8n_data:/home/node/.n8n
+docker.n8n.io/n8nio/n8n`, segundo a documentação oficial do n8n). Para uso contínuo:
+- rode numa VM que não hiberne, com domínio e HTTPS (o backend chama o webhook pela internet);
+- a URL de produção do webhook passa a ser `https://<seu-dominio>/webhook/licitacoes-chat`;
+- a **Simple Memory** se perde a cada reinício; em produção, troque por uma memória em Postgres.
 
 ## 1. Credenciais (Overview > Credentials > Create credential)
 
@@ -34,6 +59,14 @@ Se algum nó Supabase não reconhecer a tabela, reabra o campo **Table Name** e 
 Deve imprimir 3 respostas (cumprimento, ETP e art. 75) com status 200.
 No Supabase, as tabelas `conversations` e `messages` devem ganhar registros.
 Em **Executions** no n8n dá para ver cada chamada às ferramentas.
+
+## 6. Trocar o modelo de IA
+
+- **Chat:** substitua o nó **OpenAI Chat Model** pelo de outro provedor (ex.: **Anthropic Chat Model**
+  para usar Claude), ligado à saída `ai_languageModel` do AI Agent. Faça a troca em
+  `scripts/gerar_workflow_n8n.py` para mantê-la versionada e teste o prompt de novo com perguntas reais.
+- **Embeddings:** o nó **Embeddings OpenAI** precisa usar o **mesmo** modelo da carga. Trocar o modelo
+  de embeddings exige mudar a dimensão em `schema.sql` e rodar de novo `scripts/03_gerar_embeddings.py`.
 
 Erros comuns:
 - **403 / Authorization data is wrong**: o `N8N_WEBHOOK_SECRET` do `.env` difere do valor da credencial Header Auth.
